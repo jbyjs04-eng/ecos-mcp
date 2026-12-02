@@ -1,1 +1,1 @@
-{"regions": ["icn1"], "functions": {"api/*.js": {"maxDuration": 30}}, "rewrites": [{"source": "/api/kakao", "destination": "/api/land?svc=kakao"}]}
+{"regions": ["icn1"], "functions": {"api/*.js": {"maxDuration": 30}}, "rewrites": [{"source": "/api/kakao", "destination": "/api/land?svc=kakao"}, {"source": "/api/naver", "destination": "/api/land?svc=naver"}]}
