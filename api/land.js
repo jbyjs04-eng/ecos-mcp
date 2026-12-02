@@ -151,7 +151,7 @@ async function run(name, args, key) {
   throw new ToolError(`알 수 없는 도구: ${name}`);
 }
 
-module.exports = createHandler({
+const landHandler = createHandler({
   serverInfo: { name: "land-mcp", version: "1.0.0" },
   instructions:
     "개별공시지가·토지특성 조회 서버(브이월드). 필지는 pnu 19자리 또는 archhub find_region의 sigungu_code·bdong_code와 본번·부번으로 지정한다. " +
@@ -162,4 +162,10 @@ module.exports = createHandler({
   envVar: "VWORLD_API_KEY",
   run,
 });
+// /api/kakao 는 vercel.json rewrite로 여기(svc=kakao)로 들어온다 — Vercel Hobby 함수 12개 한도.
+const kakaoHandler = require("../lib/kakao");
+module.exports = function (req, res) {
+  const svc = (req.query && req.query.svc) || new URL(req.url, "http://x").searchParams.get("svc");
+  return (svc === "kakao" ? kakaoHandler : landHandler)(req, res);
+};
 module.exports._internal = { run, toPnu };
