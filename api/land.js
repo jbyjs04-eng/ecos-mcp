@@ -164,8 +164,9 @@ const landHandler = createHandler({
 });
 // /api/kakao 는 vercel.json rewrite로 여기(svc=kakao)로 들어온다 — Vercel Hobby 함수 12개 한도.
 const kakaoHandler = require("../lib/kakao");
+const naverHandler = require("../lib/naver");
 module.exports = function (req, res) {
   const svc = (req.query && req.query.svc) || new URL(req.url, "http://x").searchParams.get("svc");
-  return (svc === "kakao" ? kakaoHandler : landHandler)(req, res);
+  return (svc === "kakao" ? kakaoHandler : svc === "naver" ? naverHandler : landHandler)(req, res);
 };
 module.exports._internal = { run, toPnu };
